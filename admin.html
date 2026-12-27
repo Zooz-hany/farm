@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>مزرعتي — لوحة التحكم</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'SansA';src:url('https://zooz-hany.github.io/panel-smart/sans-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'SansA';src:url('https://zooz-hany.github.io/panel-smart/sans-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'SansA';src:url('https://zooz-hany.github.io/panel-smart/sans-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Kufi';src:url('https://zooz-hany.github.io/panel-smart/kufi-700.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--bg1:#0A1120;--bg2:#070B14;--bg3:#05080F;--blue:#3B7BFF;--green:#2FD671;--green2:#8BE8B4;
+ --amber:#FFB020;--red:#FF5A5A;--red2:#FF9C9C;--txt:#EEF3FF;--muted:#8FA0BF;--muted2:#6F81A0;
+ --line:rgba(255,255,255,.09);--glass:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.028));--r:19px;--sb:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font-family:'SansA',system-ui,sans-serif;color:var(--txt);line-height:1.45;min-height:100dvh;
+ background:radial-gradient(120% 55% at 82% -6%,rgba(59,123,255,.30),transparent 60%),
+  radial-gradient(90% 44% at 6% 2%,rgba(47,214,113,.12),transparent 58%),
+  linear-gradient(180deg,var(--bg1),var(--bg2) 46%,var(--bg3));background-attachment:fixed}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:var(--txt);width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+input::placeholder{color:var(--muted2)}
+input:focus,select:focus{outline:none;border-color:rgba(59,123,255,.75);background:rgba(59,123,255,.09)}
+select option{background:#0F1828;color:#EEF3FF}
+.hidden{display:none!important}
+.wrap{width:100%;max-width:520px;margin:0 auto;padding:0 16px calc(30px + var(--sb))}
+.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,#2F6BFF,#123B9E);display:grid;place-items:center;
+ box-shadow:0 0 20px rgba(47,107,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.mark.lg{width:70px;height:70px;border-radius:22px;margin:0 auto}
+.mark svg{width:62%;height:62%}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(8px)}
+.btn{display:block;width:100%;padding:15px;border-radius:15px;font-weight:700;font-size:15.5px;text-align:center;
+ background:linear-gradient(150deg,#3B7BFF,#2E6BFF);color:#fff;box-shadow:0 8px 22px rgba(46,107,255,.32)}
+.btn.g{background:linear-gradient(150deg,#2FD671,#1FA85A);color:#05210F;box-shadow:0 8px 22px rgba(47,214,113,.25)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.3);color:var(--red2);box-shadow:none}
+.btn.sm{width:auto;padding:8px 13px;font-size:12.5px;border-radius:11px}
+#login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center;max-width:420px;margin:0 auto}
+#login h1{font-family:'Kufi','SansA',sans-serif;font-size:23px;margin-top:16px}
+#login p{color:var(--muted);font-size:13.5px;margin:8px 0 22px}
+#login .card{text-align:right;margin-top:6px}
+#login label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.err{color:var(--red2);font-size:12.5px;min-height:18px;margin:8px 0 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .nm{font-family:'Kufi','SansA',sans-serif;font-size:16px}
+.brand .sb{font-size:11.5px;color:var(--muted);margin-top:1px}
+h2{font-size:13px;color:var(--muted);font-weight:600;margin:20px 2px 10px}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.row2{display:flex;gap:10px}.row2>*{flex:1;min-width:0}
+.lic{padding:15px;border-radius:18px;background:var(--glass);border:1px solid var(--line);margin-bottom:11px}
+.lic .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:700;letter-spacing:.6px;direction:ltr;color:#BFD4FF}
+.farm{font-size:14.5px;font-weight:600;margin-top:5px}
+.sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px}
+.pill.ok{background:rgba(47,214,113,.15);color:var(--green2);border:1px solid rgba(47,214,113,.3)}
+.pill.bad{background:rgba(255,90,90,.14);color:var(--red2);border:1px solid rgba(255,90,90,.3)}
+.pill.warn{background:rgba(255,176,32,.14);color:#FFD48A;border:1px solid rgba(255,176,32,.28)}
+.pill.neu{background:rgba(255,255,255,.07);color:var(--muted);border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.dev{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);color:#C9D6EC}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(18,28,46,.97);border:1px solid var(--line);
+ color:var(--txt);padding:11px 18px;border-radius:13px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:60}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px}
+</style>
+</head>
+<body>
+
+<div id="login" class="hidden">
+  <div class="mark lg"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c2.9 0 5.1 3.1 5.1 6.6 0 3.6-2.2 6.2-5.1 6.2s-5.1-2.6-5.1-6.2c0-3.5 2.2-6.6 5.1-6.6Z" fill="#fff" fill-opacity=".95"/><circle cx="14.4" cy="10.1" r="1.05" fill="#123B9E"/><path d="M8.4 18.4h7.2" stroke="#2FD671" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <h1>لوحة تحكم مزرعتي</h1>
+  <p>أكواد الترخيص للمزارع</p>
+  <div class="card">
+    <label for="pw">الباسورد</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+    <p class="err" id="pwErr"></p>
+    <button class="btn" id="btnLogin" style="margin-top:6px">دخول</button>
+  </div>
+</div>
+
+<div id="panel" class="hidden">
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c2.9 0 5.1 3.1 5.1 6.6 0 3.6-2.2 6.2-5.1 6.2s-5.1-2.6-5.1-6.2c0-3.5 2.2-6.6 5.1-6.6Z" fill="#fff" fill-opacity=".95"/><circle cx="14.4" cy="10.1" r="1.05" fill="#123B9E"/><path d="M8.4 18.4h7.2" stroke="#2FD671" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><div class="nm">لوحة التحكم</div><div class="sb" id="statLine">—</div></div>
+      </div>
+      <button class="btn sm ghost" id="btnLogout">خروج</button>
+    </header>
+
+    <h2>مزرعة جديدة</h2>
+    <div class="card">
+      <div class="row2 fld"><div><label>اسم المزرعة</label><input id="fFarm" placeholder="مزرعة النور"></div>
+        <div><label>عدد العنابر</label><input id="fHouses" inputmode="numeric" placeholder="2"></div></div>
+      <div class="row2 fld"><div><label>اسم صاحب المزرعة</label><input id="fOwner" placeholder="اسم العميل"></div>
+        <div><label>التليفون</label><input id="fPhone" inputmode="tel" placeholder="01xxxxxxxxx"></div></div>
+      <div class="row2 fld"><div><label>المدة</label>
+        <select id="fDur"><option value="trial">تجربة 7 أيام</option><option value="30" selected>شهر</option>
+        <option value="90">3 شهور</option><option value="365">سنة</option><option value="0">مفتوح</option></select></div>
+        <div><label>عدد الأجهزة</label><input id="fDev" inputmode="numeric" value="1"></div></div>
+      <button class="btn g" id="btnCreate">اعمل كود</button>
+      <div id="newCode" style="margin-top:12px"></div>
+    </div>
+
+    <h2 style="display:flex;justify-content:space-between;align-items:center">
+      <span>الأكواد</span><button class="btn sm ghost" id="btnReload" style="font-size:11.5px;padding:7px 12px">تحديث</button></h2>
+    <div class="fld"><input id="search" placeholder="دور بالكود أو اسم المزرعة"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const FB_KEY='AIzaSyADMpO8e0E96ERyrU3mjTZPG2TbItObMXY';
+const FB_BASE='https://firestore.googleapis.com/v1/projects/smart-control-737fd/databases/(default)/documents';
+const ADMIN_HASH='a590d8dadfd4c088fa94267b9699aa9c2a249250469d08f6c77fe0fdd4f94c94';
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function num(v){const n=parseFloat(String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isFinite(n)?n:0}
+function fmtDate(d){if(!d)return '';const p=String(d).slice(0,10).split('-');return p.length===3?`${+p[2]}/${+p[1]}/${p[0]}`:d}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function enc(v){
+  if(v===null||v===undefined)return {nullValue:null};
+  if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+  if(typeof v==='boolean')return {booleanValue:v};
+  if(Array.isArray(v))return {arrayValue:{values:v.map(enc)}};
+  if(typeof v==='object'){const f={};Object.keys(v).forEach(k=>{if(v[k]!==undefined)f[k]=enc(v[k])});return {mapValue:{fields:f}};}
+  return {stringValue:String(v)};
+}
+function dec(f){
+  if(!f||typeof f!=='object')return null;
+  if('stringValue' in f)return f.stringValue;
+  if('integerValue' in f)return Number(f.integerValue);
+  if('doubleValue' in f)return Number(f.doubleValue);
+  if('booleanValue' in f)return f.booleanValue;
+  if('nullValue' in f)return null;
+  if('timestampValue' in f)return f.timestampValue;
+  if('arrayValue' in f)return ((f.arrayValue&&f.arrayValue.values)||[]).map(dec);
+  if('mapValue' in f){const o={},fs=(f.mapValue&&f.mapValue.fields)||{};Object.keys(fs).forEach(k=>o[k]=dec(fs[k]));return o}
+  return null;
+}
+function docDec(d){const o={},f=(d&&d.fields)||{};Object.keys(f).forEach(k=>o[k]=dec(f[k]));return o}
+let TOKEN=null;
+async function authToken(){
+  if(TOKEN)return TOKEN;
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+  if(!r.ok)throw new Error('auth');
+  const j=await r.json();TOKEN=j.idToken;return TOKEN;
+}
+async function fbFetch(path,opt){
+  const t=await authToken();
+  const url=FB_BASE+'/'+path+(path.indexOf('?')>=0?'&':'?')+'key='+FB_KEY;
+  const o=Object.assign({},opt||{});o.headers=Object.assign({'Authorization':'Bearer '+t},(opt&&opt.headers)||{});
+  return fetch(url,o);
+}
+async function fbList(path){
+  const r=await fbFetch(path+'?pageSize=300');
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();
+  return (j.documents||[]).map(d=>Object.assign({id:d.name.split('/').pop()},docDec(d)));
+}
+async function fbPut(path,obj,mask){
+  const fields={};Object.keys(obj).forEach(k=>{if(obj[k]!==undefined)fields[k]=enc(obj[k])});
+  let q='';if(mask&&mask.length)q='?'+mask.map(m=>'updateMask.fieldPaths='+encodeURIComponent(m)).join('&');
+  const r=await fbFetch(path+q,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
+  if(!r.ok)throw new Error('http '+r.status);
+  return docDec(await r.json());
+}
+async function fbDelete(path){const r=await fbFetch(path,{method:'DELETE'});return r.ok}
+
+const ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function codeSum(s){let h=5381;for(let i=0;i<s.length;i++){h=((h*33)^s.charCodeAt(i))>>>0}return h}
+function checkChars(core){const h=codeSum(core);let o='';for(let i=0;i<4;i++){o+=ALPHA[(h>>(i*5))&31]}return o}
+function newCode(){
+  const g=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a).map(x=>ALPHA[x%ALPHA.length]).join('')};
+  const core=g(8);
+  return 'FM-'+core.slice(0,4)+'-'+core.slice(4,8)+'-'+checkChars(core);
+}
+function daysLeft(lic){if(!lic.expiresAt)return null;return Math.ceil((new Date(lic.expiresAt).getTime()-Date.now())/86400000)}
+
+let LICS=[];
+function renderList(){
+  const q=($('#search').value||'').trim().toLowerCase();
+  const rows=LICS.filter(l=>!q||String(l.id).toLowerCase().includes(q)||String(l.farmName||'').toLowerCase().includes(q)||String(l.owner||'').toLowerCase().includes(q));
+  $('#statLine').textContent=LICS.length+' كود · '+LICS.filter(l=>{const d=daysLeft(l);return d===null||d>0}).length+' شغال';
+  if(!rows.length){$('#list').innerHTML='<div class="card empty">مفيش أكواد لسه</div>';return}
+  $('#list').innerHTML=rows.map(l=>{
+    const dl=daysLeft(l),expired=dl!==null&&dl<=0,stopped=l.status&&l.status!=='active';
+    const devs=Array.isArray(l.devices)?l.devices:[],max=Number(l.maxDevices||1);
+    const pills=[
+      stopped?'<span class="pill bad">موقوف</span>':(expired?'<span class="pill bad">خلص</span>':(dl===null?'<span class="pill ok">مفتوح</span>':`<span class="pill ${dl<=7?'warn':'ok'}">باقي ${dl} يوم</span>`)),
+      `<span class="pill neu">${devs.length} / ${max} جهاز</span>`,
+      l.trial?'<span class="pill warn">تجربة</span>':'',
+      l.expiresAt?`<span class="pill neu">ينتهي ${fmtDate(l.expiresAt)}</span>`:''
+    ].filter(Boolean).join('');
+    return `<div class="lic">
+      <div class="top">
+        <div style="min-width:0">
+          <div class="code">${esc(l.id)}</div>
+          <div class="farm">${esc(l.farmName||'—')}</div>
+          <div class="sub">${esc(l.owner||'')}${l.phone?' · '+esc(l.phone):''}${l.houses?' · '+l.houses+' عنبر':''}</div>
+        </div>
+      </div>
+      <div class="pills">${pills}</div>
+      ${devs.map(d=>`<div class="dev"><span>${esc(d.name||'جهاز')} · ${esc(String(d.at||'').slice(0,10))}</span>
+        <button class="btn sm danger" data-rmdev="${esc(l.id)}|${esc(d.id)}">شيل الجهاز</button></div>`).join('')}
+      <div class="acts">
+        <button class="btn sm ghost" data-ext="${esc(l.id)}|30">+ شهر</button>
+        <button class="btn sm ghost" data-ext="${esc(l.id)}|90">+ 3 شهور</button>
+        <button class="btn sm ghost" data-ext="${esc(l.id)}|365">+ سنة</button>
+        <button class="btn sm ghost" data-ext="${esc(l.id)}|0">مفتوح</button>
+        <button class="btn sm ${stopped?'ghost':'danger'}" data-stop="${esc(l.id)}">${stopped?'تشغيل':'إيقاف'}</button>
+        <button class="btn sm danger" data-del="${esc(l.id)}">حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+  $$('[data-ext]').forEach(b=>b.onclick=()=>extend(b.dataset.ext));
+  $$('[data-stop]').forEach(b=>b.onclick=()=>toggleStop(b.dataset.stop));
+  $$('[data-del]').forEach(b=>b.onclick=()=>delLic(b.dataset.del));
+  $$('[data-rmdev]').forEach(b=>b.onclick=()=>{const p=b.dataset.rmdev.split('|');rmDev(p[0],p[1])});
+}
+async function reload(){
+  try{
+    LICS=await fbList('farm_licences');
+    LICS.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+    renderList();
+  }catch(e){toast('مش قادرين نجيب الأكواد دلوقتي')}
+}
+async function createLic(){
+  const farm=$('#fFarm').value.trim(),owner=$('#fOwner').value.trim(),phone=$('#fPhone').value.trim();
+  if(!farm){toast('اكتب اسم المزرعة');return}
+  const dur=$('#fDur').value,maxDev=Math.max(1,num($('#fDev')||1));
+  const now=new Date();let expiresAt=null,trial=false;
+  if(dur==='trial'){expiresAt=new Date(now.getTime()+7*86400000).toISOString();trial=true}
+  else if(dur!=='0'){expiresAt=new Date(now.getTime()+num(dur)*86400000).toISOString()}
+  const code=newCode();
+  const body={code,farmName:farm,owner,phone,houses:num($('#fHouses')||0),status:'active',
+    createdAt:now.toISOString(),expiresAt,maxDevices:maxDev,devices:[],trial};
+  try{
+    await fbPut('farm_licences/'+code,body);
+    $('#newCode').innerHTML=`<div class="card" style="padding:13px"><div class="sub" style="margin:0 0 6px">الكود جاهز — ابعته للعميل</div>
+      <div class="code" style="font-size:17px">${code}</div></div>`;
+    $('#fFarm').value='';$('#fOwner').value='';$('#fPhone').value='';$('#fHouses').value='';
+    toast('اتعمل الكود');reload();
+  }catch(e){toast('مش قادرين نعمل الكود — جرّب تاني')}
+}
+async function extend(arg){
+  const p=arg.split('|'),code=p[0],days=p[1];
+  const lic=LICS.find(l=>l.id===code);if(!lic)return;
+  let expiresAt=null;
+  if(days!=='0'){
+    const base=(lic.expiresAt&&new Date(lic.expiresAt).getTime()>Date.now())?new Date(lic.expiresAt).getTime():Date.now();
+    expiresAt=new Date(base+num(days)*86400000).toISOString();
+  }
+  try{await fbPut('farm_licences/'+code,{expiresAt,status:'active'},['expiresAt','status']);toast('اتمدد');reload()}
+  catch(e){toast('فشل التمديد')}
+}
+async function toggleStop(code){
+  const lic=LICS.find(l=>l.id===code);if(!lic)return;
+  const next=(lic.status&&lic.status!=='active')?'active':'stopped';
+  try{await fbPut('farm_licences/'+code,{status:next},['status']);toast(next==='active'?'اتشغل':'اتوقف');reload()}
+  catch(e){toast('فشل')}
+}
+async function delLic(code){
+  if(!confirm('تحذف الكود '+code+' نهائي؟'))return;
+  try{await fbDelete('farm_licences/'+code);toast('اتحذف');reload()}catch(e){toast('فشل الحذف')}
+}
+async function rmDev(code,devId){
+  const lic=LICS.find(l=>l.id===code);if(!lic)return;
+  const devs=(Array.isArray(lic.devices)?lic.devices:[]).filter(d=>d.id!==devId);
+  try{await fbPut('farm_licences/'+code,{devices:devs},['devices']);toast('اتشال الجهاز');reload()}
+  catch(e){toast('فشل')}
+}
+$('#btnLogin').onclick=async()=>{
+  const h=await sha($('#pw').value);
+  if(h===ADMIN_HASH){sessionStorage.setItem('farmAdmin','1');$('#login').classList.add('hidden');$('#panel').classList.remove('hidden');reload()}
+  else $('#pwErr').textContent='الباسورد غلط';
+};
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#btnLogin').click()});
+$('#btnLogout').onclick=()=>{sessionStorage.removeItem('farmAdmin');location.reload()};
+$('#btnCreate').onclick=createLic;
+$('#btnReload').onclick=reload;
+$('#search').addEventListener('input',renderList);
+if(sessionStorage.getItem('farmAdmin')==='1'){$('#login').classList.add('hidden');$('#panel').classList.remove('hidden');reload()}
+else $('#login').classList.remove('hidden');
+</script>
+</body>
+</html>
