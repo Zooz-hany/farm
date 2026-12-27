@@ -237,8 +237,9 @@ function renderList(){
   $$('[data-rmdev]').forEach(b=>b.onclick=()=>{const p=b.dataset.rmdev.split('|');rmDev(p[0],p[1])});
 }
 async function reload(){
+  $('#list').innerHTML='<div class="card empty">بنجيب الأكواد…</div>';
   try{
-    LICS=await fbList('farm_licences');
+    LICS=await Promise.race([fbList('farm_licences'),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))]);
     LICS.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
     renderList();
   }catch(e){
