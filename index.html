@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F6FA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="مزرعتي — حساب دورات التسمين: صرفت كام، طلعت كام، الربح كام">
+<title>مزرعتي — حساب دورات التسمين</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+@font-face{font-family:'SansA';src:url('https://zooz-hany.github.io/panel-smart/sans-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'SansA';src:url('https://zooz-hany.github.io/panel-smart/sans-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'SansA';src:url('https://zooz-hany.github.io/panel-smart/sans-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Kufi';src:url('https://zooz-hany.github.io/panel-smart/kufi-700.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --bg:#F4F6FA; --bg-soft:#EDF1F7; --card:#FFFFFF;
+  --ink:#0E1B2C; --ink2:#334155; --muted:#64748B; --muted2:#94A3B8;
+  --line:#E4E9F0; --line2:#D8E0EA;
+  --blue:#2E6BFF; --blue-d:#1E52D6; --blue-soft:#EAF1FF;
+  --green:#0E9F6E; --green-soft:#E7F7F0; --green-ink:#046C4E;
+  --red:#DC3545; --red-soft:#FDEDEE; --red-ink:#A3222E;
+  --amber:#B45309; --amber-soft:#FFF6E5;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 22px rgba(16,24,40,.06);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.04);
+  --r:18px; --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg-soft)}
+body{font-family:'SansA',system-ui,-apple-system,sans-serif;color:var(--ink);line-height:1.5;min-height:100dvh;
+  display:flex;justify-content:center;background:
+   radial-gradient(120% 50% at 100% -10%,#E8F0FF 0%,rgba(232,240,255,0) 60%),
+   radial-gradient(90% 40% at 0% 0%,#EAF7F1 0%,rgba(234,247,241,0) 55%),
+   var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);width:100%;padding:13px 15px;border-radius:13px;
+  border:1.5px solid var(--line2);background:#fff}
+input::placeholder{color:var(--muted2)}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,107,255,.12)}
+.hidden{display:none!important}
+.wrap{width:100%;max-width:470px;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:
+  radial-gradient(120% 50% at 100% -10%,#E8F0FF,rgba(232,240,255,0) 60%),linear-gradient(180deg,#F7FAFF,#F1F4F9);
+  transition:opacity .35s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .in{text-align:center;animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#splash .nm{font-family:'Kufi','SansA',sans-serif;font-size:24px;margin-top:14px;color:var(--ink)}
+#splash .sb{color:var(--muted);font-size:13px;margin-top:6px}
+
+/* mark */
+.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,#3D7BFF,#1E52D6);
+  display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 16px rgba(46,107,255,.28)}
+.mark.lg{width:74px;height:74px;border-radius:23px;box-shadow:0 12px 28px rgba(46,107,255,.3)}
+.mark svg{width:62%;height:62%}
+
+/* gate */
+.gate{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 20px calc(26px + var(--sb));
+  text-align:center;width:100%;max-width:470px;margin:0 auto}
+.gate h1{font-family:'Kufi','SansA',sans-serif;font-size:27px;margin-top:18px;color:var(--ink)}
+.gate .sub{color:var(--muted);font-size:14.5px;margin:8px 0 24px;line-height:1.7}
+.gate .card{padding:18px;text-align:right}
+.gate label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 8px;font-weight:600}
+.gate input{text-align:center;font-weight:700;font-size:19px;letter-spacing:2px;direction:ltr;font-variant-numeric:tabular-nums}
+.err{color:var(--red);font-size:13px;min-height:19px;margin:9px 0 0;text-align:right}
+.gate .foot{color:var(--muted2);font-size:12.5px;margin-top:22px;line-height:1.8}
+
+/* card + buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-sm)}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;font-weight:700;font-size:15.5px;text-align:center;
+  background:linear-gradient(150deg,#3D7BFF,#2E6BFF);color:#fff;box-shadow:0 8px 20px rgba(46,107,255,.24)}
+.btn:active{transform:translateY(1px)}
+.btn.g{background:linear-gradient(150deg,#12B981,#0E9F6E);color:#fff;box-shadow:0 8px 20px rgba(14,159,110,.22)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line2);color:var(--ink);box-shadow:none}
+.btn.soft{background:var(--blue-soft);color:var(--blue-d);border:1px solid #D5E3FF;box-shadow:none}
+.btn.sm{width:auto;padding:9px 14px;font-size:13px;border-radius:11px}
+
+/* header */
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + var(--st)) 16px 12px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .nm{font-family:'Kufi','SansA',sans-serif;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .sb{font-size:11.5px;color:var(--muted);margin-top:1px}
+.ico-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;
+  border:1px solid var(--line2);flex:0 0 auto;color:var(--muted)}
+
+main{flex:1;padding:14px 16px 104px}
+h2{font-size:13px;color:var(--muted);font-weight:600;margin:18px 2px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* banner */
+.banner{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:13px;font-size:12.5px;line-height:1.55;
+  background:var(--amber-soft);border:1px solid #F6DFB8;color:#8A5A12;margin-bottom:12px}
+.banner svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+
+/* hero */
+.hero{border-radius:22px;padding:18px;background:linear-gradient(160deg,#E9F9F1,#F4FBF7 60%,#FFFFFF);
+  border:1px solid #CDEEDF;box-shadow:var(--shadow)}
+.hero.loss{background:linear-gradient(160deg,#FDEEEF,#FEF6F6 60%,#FFFFFF);border-color:#F6D3D6}
+.hero .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero .lbl{font-size:12.5px;color:var(--muted);font-weight:600}
+.hero .val{font-size:40px;font-weight:700;letter-spacing:-1.4px;font-variant-numeric:tabular-nums;margin:6px 0 2px;line-height:1.1;color:var(--green-ink)}
+.hero.loss .val{color:var(--red-ink)}
+.hero .val small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero .split{display:flex;margin-top:15px;padding-top:13px;border-top:1px solid rgba(14,27,44,.08)}
+.hero .split div{flex:1}
+.hero .split div+div{border-inline-start:1px solid rgba(14,27,44,.08);padding-inline-start:14px}
+.hero .split .k{font-size:11.5px;color:var(--muted)}
+.hero .split .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:3px;color:var(--ink)}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--green-soft);color:var(--green-ink);border:1px solid #C7EBDB}
+.pill.bad{background:var(--red-soft);color:var(--red-ink);border:1px solid #F5CDD1}
+.pill.neu{background:#F1F5F9;color:var(--muted);border:1px solid var(--line)}
+.pill.warn{background:var(--amber-soft);color:#8A5A12;border:1px solid #F6DFB8}
+.pill.blue{background:var(--blue-soft);color:var(--blue-d);border:1px solid #D5E3FF}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm)}
+.stat .k{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stat .k svg{width:14px;height:14px;opacity:.7}
+.stat .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px;letter-spacing:-.4px;color:var(--ink)}
+.stat .v small{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+.stat .h{font-size:10.5px;color:var(--muted2);margin-top:2px}
+
+/* rows */
+.row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.row .ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue-d)}
+.row.in .ic{background:var(--green-soft);color:var(--green-ink)}
+.row .ic svg{width:19px;height:19px}
+.row .t{flex:1;min-width:0}
+.row .t .n{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+.row .amt{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.row .amt.in{color:var(--green-ink)}
+.row .del{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--muted2)}
+.row .del svg{width:15px;height:15px}
+.empty{text-align:center;color:var(--muted);padding:24px 14px;font-size:13.5px;line-height:1.8}
+.empty svg{width:34px;height:34px;opacity:.28;display:block;margin:0 auto 10px}
+
+/* prices */
+.price{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.price:last-child{border-bottom:0}
+.price .nm{font-size:13.5px;font-weight:600;color:var(--ink)}
+.price .mt{font-size:11px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.price .vl{text-align:left;white-space:nowrap}
+.price .vl b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px;color:var(--ink);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.price .vl span{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+
+/* cycles + houses */
+.cyc{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px;background:#fff;box-shadow:var(--shadow-sm)}
+.cyc.on{border-color:#BFD5FF;background:linear-gradient(180deg,#F7FAFF,#fff)}
+.cyc .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cyc .nm{font-size:15px;font-weight:700;color:var(--ink)}
+.cyc .mt{font-size:11.5px;color:var(--muted);margin-top:3px}
+.cyc .big{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.houses{margin-top:11px;border-top:1px solid var(--line);padding-top:4px}
+.house{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F1F5F9}
+.house:last-child{border-bottom:0}
+.house .hn{font-size:13.5px;font-weight:600;color:var(--ink)}
+.house .hm{font-size:11px;color:var(--muted);margin-top:1px}
+.house .hv{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* actions */
+.acts2{display:flex;gap:10px;margin-top:12px}
+.acts2 .btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px;font-size:15px}
+.acts2 .btn svg{width:18px;height:18px}
+.btn.out{background:#fff;border:1.5px solid #F5CDD1;color:var(--red-ink);box-shadow:var(--shadow-sm)}
+.btn.in{background:linear-gradient(150deg,#12B981,#0E9F6E);color:#fff;box-shadow:0 8px 20px rgba(14,159,110,.22)}
+.sm2{padding:11px!important;font-size:14px!important}
+
+/* fab + nav */
+#fab{position:fixed;inset-inline-start:18px;bottom:calc(90px + var(--sb));z-index:30;height:52px;padding:0 20px;border-radius:16px;
+  display:flex;align-items:center;gap:8px;background:linear-gradient(150deg,#3D7BFF,#2E6BFF);color:#fff;font-weight:700;font-size:14.5px;
+  box-shadow:0 12px 26px rgba(46,107,255,.32)}
+#fab svg{width:20px;height:20px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;justify-content:center;padding:0 12px calc(8px + var(--sb))}
+nav .bar{width:100%;max-width:446px;display:flex;background:rgba(255,255,255,.96);border:1px solid var(--line);
+  border-radius:20px;padding:7px;backdrop-filter:blur(14px);box-shadow:0 8px 26px rgba(16,24,40,.10)}
+nav button{flex:1;display:grid;justify-items:center;gap:3px;padding:7px 0 6px;border-radius:14px;color:var(--muted2);font-size:10.5px;font-weight:600}
+nav button svg{width:21px;height:21px}
+nav button.on{color:var(--blue-d);background:var(--blue-soft)}
+nav button.on svg{color:var(--blue)}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
+.sheet .panel{width:100%;max-width:470px;margin:0 auto;max-height:93dvh;overflow:auto;background:#fff;
+  border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--sb));box-shadow:0 -12px 40px rgba(16,24,40,.18);
+  animation:up .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .grab{width:42px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 14px}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet .hd h3{font-family:'Kufi','SansA',sans-serif;font-size:17px;color:var(--ink)}
+.seg{display:flex;gap:6px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:16px}
+.seg button{flex:1;padding:10px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--blue-d);box-shadow:0 2px 8px rgba(16,24,40,.10)}
+.seg button.on.in{color:var(--green-ink)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.cat{display:grid;justify-items:center;gap:7px;padding:13px 6px 11px;border-radius:16px;background:#fff;
+  border:1.5px solid var(--line2);font-size:11.5px;color:var(--ink2);text-align:center;line-height:1.25;font-weight:600}
+.cat svg{width:22px;height:22px;color:var(--muted)}
+.cat.on{background:var(--blue-soft);border-color:#A9C6FF;color:var(--blue-d)}
+.cat.on svg{color:var(--blue)}
+.cat.on.in{background:var(--green-soft);border-color:#A5DFC8;color:var(--green-ink)}
+.cat.on.in svg{color:var(--green)}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 7px;font-weight:600}
+.row2{display:flex;gap:10px}
+.row2>*{flex:1;min-width:0}
+.amount{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.5px;padding:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 15px;border-radius:12px;font-size:13px;color:var(--muted);background:#fff;
+  border:1.5px solid var(--line2);white-space:nowrap;font-weight:600}
+.chip.on{background:var(--blue-soft);border-color:#A9C6FF;color:var(--blue-d)}
+.toast{position:fixed;bottom:calc(104px + var(--sb));left:50%;transform:translateX(-50%);z-index:60;
+  background:#0E1B2C;color:#fff;padding:11px 18px;border-radius:13px;font-size:13px;opacity:0;transition:opacity .2s;
+  pointer-events:none;max-width:86vw;text-align:center;box-shadow:0 10px 30px rgba(16,24,40,.25)}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="in">
+    <div class="mark lg" style="margin:0 auto">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6c3.3 0 5.9 3.6 5.9 7.6 0 4.1-2.6 7.2-5.9 7.2s-5.9-3.1-5.9-7.2c0-4 2.6-7.6 5.9-7.6Z" fill="#fff" fill-opacity=".97"/><circle cx="14.2" cy="9.6" r="1.15" fill="#1E52D6"/><rect x="7.6" y="19" width="8.8" height="1.9" rx=".95" fill="#8BE8B4"/></svg>
+    </div>
+    <div class="nm">مزرعتي</div>
+    <div class="sb">بحساب دوراتك…</div>
+  </div>
+</div>
+<!-- ============ شاشة الكود ============ -->
+<section class="gate" id="gate">
+  <div class="mark lg" style="margin:0 auto">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6c3.3 0 5.9 3.6 5.9 7.6 0 4.1-2.6 7.2-5.9 7.2s-5.9-3.1-5.9-7.2c0-4 2.6-7.6 5.9-7.6Z" fill="#fff" fill-opacity=".97"/><circle cx="14.2" cy="9.6" r="1.15" fill="#1E52D6"/><rect x="7.6" y="19" width="8.8" height="1.9" rx=".95" fill="#8BE8B4"/></svg>
+  </div>
+  <h1>مزرعتي</h1>
+  <p class="sub">حساب دورات التسمين<br>صرفت كام، طلعت كام، والربح كام</p>
+  <div class="card">
+    <label for="code">كود المزرعة</label>
+    <input id="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FM-XXXX-XXXX-XXXX" dir="ltr">
+    <p class="err" id="gateErr"></p>
+    <button class="btn" id="go" style="margin-top:4px">دخول</button>
+  </div>
+  <p class="foot">الكود بييجي مع نسخة البرنامج.<br>مش معاك كود؟ كلم اللي باعك البرنامج.</p>
+</section>
+
+<!-- ============ التطبيق ============ -->
+<div class="wrap hidden" id="app">
+  <div class="head">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6c3.3 0 5.9 3.6 5.9 7.6 0 4.1-2.6 7.2-5.9 7.2s-5.9-3.1-5.9-7.2c0-4 2.6-7.6 5.9-7.6Z" fill="#fff" fill-opacity=".97"/><circle cx="14.2" cy="9.6" r="1.15" fill="#1E52D6"/><rect x="7.6" y="19" width="8.8" height="1.9" rx=".95" fill="#8BE8B4"/></svg>
+      </div>
+      <div style="min-width:0">
+        <div class="nm" id="hFarm">مزرعتي</div>
+        <div class="sb" id="hOwner"></div>
+      </div>
+    </div>
+    <button class="ico-btn" id="btnOut" aria-label="خروج">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 17l5-5-5-5"/><path d="M20 12H9"/><path d="M12 19H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+    </button>
+  </div>
+
+  <main>
+    <div class="banner hidden" id="banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+      <span id="bannerTxt"></span>
+    </div>
+
+    <!-- ===== الحساب ===== -->
+    <section id="view-summary">
+      <div class="chips" id="cycleChips"></div>
+      <div class="hero" id="hero">
+        <div class="top">
+          <span class="lbl" id="heroLbl">ربح الدورة</span>
+          <span class="pill ok" id="heroPill">رابح</span>
+        </div>
+        <div class="val" id="heroVal">0 <small>ج.م</small></div>
+        <div class="split">
+          <div><div class="k">صرفت</div><div class="v" id="heroOut">0</div></div>
+          <div><div class="k">طلعت</div><div class="v" id="heroIn">0</div></div>
+        </div>
+      </div>
+      <div class="acts2">
+        <button class="btn out" id="btnAddExpense">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          تسجيل صرف</button>
+        <button class="btn in" id="btnAddIncome">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          تسجيل بيع</button>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <h2><span>عنابر الدورة</span><button class="btn sm soft" id="btnAddHouseTop">إضافة عنبر</button></h2>
+      <div class="card" id="housesCard"></div>
+
+      <h2>تفاصيل الدورة</h2>
+      <div class="card" id="facts"></div>
+    </section>
+
+    <!-- ===== السجل ===== -->
+    <section id="view-log" class="hidden">
+      <h2 style="margin-top:4px"><span>حركات الدورة</span></h2>
+      <div class="acts2" style="margin-bottom:12px">
+        <button class="btn out sm2" id="btnAddExpense2">تسجيل صرف</button>
+        <button class="btn in sm2" id="btnAddIncome2">تسجيل بيع</button>
+      </div>
+      <div class="chips" id="houseChips"></div>
+      <div class="card" id="logCard"></div>
+    </section>
+
+    <!-- ===== البورصة ===== -->
+    <section id="view-prices" class="hidden">
+      <h2 style="margin-top:4px"><span>بورصة الدواجن المصرية</span>
+        <button class="btn sm soft" id="btnRefreshPrices">تحديث الأسعار</button></h2>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)">
+          <div>
+            <div style="font-size:14px;font-weight:700">بورصة الدواجن</div>
+            <div style="font-size:11.5px;color:var(--muted)" id="pricesSrc">—</div>
+          </div>
+          <span class="pill blue" id="pricesDate">—</span>
+        </div>
+        <div id="priceList"></div>
+      </div>
+
+      <h2>سجّل سعر البورصة بنفسك</h2>
+      <div class="card">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.7">
+          لو السعر اللي شايفه في بورصة الدواجن مختلف، سجله هنا — بيتحفظ في حسابك ويظهر في السجل.
+        </p>
+        <div class="fld"><label>التاريخ</label><input type="date" id="pDate"></div>
+        <div class="row2 fld">
+          <div><label>كتكوت أبيض (جنيه)</label><input id="pChick" inputmode="decimal" placeholder="0"></div>
+          <div><label>فراخ بيضاء / كيلو</label><input id="pBroiler" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="fld"><label>بيض بلدي (كرتونة 30)</label><input id="pEgg" inputmode="decimal" placeholder="0"></div>
+        <button class="btn g" id="btnSavePrice">حفظ سعر اليوم</button>
+      </div>
+
+      <h2>سجل الأسعار</h2>
+      <div class="card" id="priceHistory"></div>
+    </section>
+
+    <!-- ===== الدورات ===== -->
+    <section id="view-cycles" class="hidden">
+      <h2 style="margin-top:4px"><span>الدورات</span>
+        <button class="btn sm" id="btnNewCycle">إضافة دورة</button></h2>
+      <div id="cyclesList"></div>
+    </section>
+  </main>
+
+  <nav>
+    <div class="bar">
+      <button data-v="summary" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-6"/><path d="M21 19H3"/></svg>
+        الحساب</button>
+      <button data-v="log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12"/><path d="M8 12h12"/><path d="M8 18h12"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></svg>
+        السجل</button>
+      <button data-v="prices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17l5-6 4 4 4-6 5 5"/><path d="M3 21h18"/></svg>
+        البورصة</button>
+      <button data-v="cycles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>
+        الدورات</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ إضافة حركة ============ -->
+<div class="sheet hidden" id="sheet">
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="hd">
+      <h3>إضافة حركة</h3>
+      <button class="ico-btn" id="sheetClose" aria-label="قفل">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="seg" id="kindSeg">
+      <button data-k="expense" class="on">مصروف</button>
+      <button data-k="income">إيراد</button>
+    </div>
+    <div class="fld"><label>العنبر</label><div class="chips" id="housePick" style="padding-bottom:0"></div></div>
+    <div class="cats" id="cats"></div>
+    <div class="fld"><label>المبلغ (جنيه)</label><input class="amount" id="fAmount" inputmode="decimal" placeholder="0"></div>
+    <div class="row2 fld" id="qtyRow">
+      <div><label id="lblQty">الكمية</label><input id="fQty" inputmode="decimal" placeholder="0"></div>
+      <div id="priceWrap"><label id="lblPrice">السعر</label><input id="fPrice" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div class="row2 fld">
+      <div><label>التاريخ</label><input type="date" id="fDate"></div>
+      <div><label>ملاحظة</label><input id="fNote" placeholder="اختياري"></div>
+    </div>
+    <button class="btn g" id="btnSaveEntry">حفظ الحركة</button>
+  </div>
+</div>
+
+<!-- ============ دورة جديدة ============ -->
+<div class="sheet hidden" id="cycleSheet">
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="hd"><h3>إضافة دورة جديدة</h3>
+      <button class="ico-btn" id="cycleClose" aria-label="قفل">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button></div>
+    <div class="fld"><label>اسم الدورة</label><input id="cLabel" placeholder="مثال: دورة ديسمبر"></div>
+    <div class="fld"><label>تاريخ البداية</label><input type="date" id="cStart"></div>
+    <div class="fld"><label>اسم أول عنبر في الدورة</label><input id="cHouse" placeholder="عنبر 1"></div>
+    <div class="fld"><label>عدد الكتاكيت في العنبر</label><input id="cChicks" inputmode="numeric" placeholder="0"></div>
+    <button class="btn" id="btnSaveCycle">إضافة الدورة</button>
+  </div>
+</div>
+
+<!-- ============ عنبر جديد ============ -->
+<div class="sheet hidden" id="houseSheet">
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="hd"><h3 id="houseTitle">إضافة عنبر للدورة</h3>
+      <button class="ico-btn" id="houseClose" aria-label="قفل">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button></div>
+    <div class="fld"><label>اسم العنبر</label><input id="hName" placeholder="عنبر 2"></div>
+    <div class="fld"><label>عدد الكتاكيت</label><input id="hChicks" inputmode="numeric" placeholder="0"></div>
+    <button class="btn" id="btnSaveHouse">إضافة العنبر</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const FB_KEY='AIzaSyADMpO8e0E96ERyrU3mjTZPG2TbItObMXY';
+const FB_BASE='https://firestore.googleapis.com/v1/projects/smart-control-737fd/databases/(default)/documents';
+const LS='farm.v2';
+const PRICES_URL='prices.json';
+const MARKET_API='https://dwajn.net/api/prices';
+
+const I={
+  chick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 0 5 3.2 5 6.4C17 13 14.8 15 12 15s-5-2-5-5.6C7 6.2 9 3 12 3Z"/><path d="M9 18h6"/><path d="M10.5 21h3"/></svg>',
+  feed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V9"/><path d="M12 12c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 15c0-3-2-5-5-5 0 3 2 5 5 5Z"/></svg>',
+  meds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.5 3.5 20.5 9.5"/><path d="M17.5 6.5 9 15l-3 3 1.5 1.5 3-3 8.5-8.5Z"/><path d="M4 20l2-2"/></svg>',
+  labor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a2.6 2.6 0 0 1 0 5"/><path d="M17 15c2 .6 3.5 2.4 3.5 5"/></svg>',
+  electric:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9Z"/></svg>',
+  water:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10Z"/></svg>',
+  dead:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v6"/><path d="M12 16.6v.01"/></svg>',
+  other:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5v-7Z"/><path d="M12 12 3.5 8.5"/><path d="M12 12v8"/></svg>',
+  sale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12.5 12.5 20 4 11.5V4h7.5L20 12.5Z"/><path d="M8 8h.01"/></svg>',
+  manure:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20c4-1 6-4.5 6-9-4 0-6 2-6 5"/><path d="M12 20c-4-1-6-4.5-6-9 4 0 6 2 6 5"/><path d="M12 20v-6"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  house:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>'
+};
+const CATS={
+  expense:[
+    {k:'chicks',n:'كتاكيت',ico:I.chick,qty:'عدد الكتاكيت',price:'سعر الكتكوت'},
+    {k:'feed',n:'علف',ico:I.feed,qty:'كيلو العلف',price:'سعر الكيلو'},
+    {k:'meds',n:'أدوية ولقاحات',ico:I.meds},
+    {k:'labor',n:'عمالة',ico:I.labor},
+    {k:'electric',n:'كهربا',ico:I.electric},
+    {k:'water',n:'مياه',ico:I.water},
+    {k:'dead',n:'نافق',ico:I.dead,qty:'عدد النافق',noMoney:true},
+    {k:'other',n:'أخرى',ico:I.other}
+  ],
+  income:[
+    {k:'sale',n:'بيع فراخ',ico:I.sale,qty:'الكيلو المبيع',price:'سعر الكيلو'},
+    {k:'manure',n:'سماد / زرق',ico:I.manure},
+    {k:'other_in',n:'أخرى',ico:I.money}
+  ]
+};
+const CATMAP={};Object.keys(CATS).forEach(k=>CATS[k].forEach(c=>CATMAP[c.k]=c));
+const S={code:'',lic:null,meta:null,entries:[],prices:[],manual:[],devId:'',houseFilter:'all'};
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function arDigits(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}
+function num(v){const n=parseFloat(arDigits(String(v==null?'':v)).replace(/,/g,''));return isFinite(n)?n:0}
+function money(n){const v=Math.round((+n||0)*100)/100;return v.toLocaleString('en-US',{maximumFractionDigits:2})}
+function fmtDate(d){if(!d)return '';const p=String(d).slice(0,10).split('-');return p.length===3?`${+p[2]}/${+p[1]}/${p[0]}`:d}
+function todayISO(){const d=new Date();const t=new Date(d.getTime()-d.getTimezoneOffset()*60000);return t.toISOString().slice(0,10)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function normCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+const CODE_ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function codeSum(s){let h=5381;for(let i=0;i<s.length;i++){h=((h*33)^s.charCodeAt(i))>>>0}return h}
+function checkChars(core){const h=codeSum(core);let o='';for(let i=0;i<4;i++){o+=CODE_ALPHA[(h>>(i*5))&31]}return o}
+function codeValid(code){const raw=String(code||'').replace(/^FM/,'');if(raw.length!==12)return false;return checkChars(raw.slice(0,8))===raw.slice(8,12)}
+function lsGet(k,d){try{const v=localStorage.getItem(LS+':'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(LS+':'+k,JSON.stringify(v))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- فايرستور ---------- */
+function enc(v){
+  if(v===null||v===undefined)return {nullValue:null};
+  if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+  if(typeof v==='boolean')return {booleanValue:v};
+  if(Array.isArray(v))return {arrayValue:{values:v.map(enc)}};
+  if(typeof v==='object'){const f={};Object.keys(v).forEach(k=>{if(v[k]!==undefined)f[k]=enc(v[k])});return {mapValue:{fields:f}};}
+  return {stringValue:String(v)};
+}
+function dec(f){
+  if(!f||typeof f!=='object')return null;
+  if('stringValue' in f)return f.stringValue;
+  if('integerValue' in f)return Number(f.integerValue);
+  if('doubleValue' in f)return Number(f.doubleValue);
+  if('booleanValue' in f)return f.booleanValue;
+  if('nullValue' in f)return null;
+  if('timestampValue' in f)return f.timestampValue;
+  if('arrayValue' in f)return ((f.arrayValue&&f.arrayValue.values)||[]).map(dec);
+  if('mapValue' in f){const o={},fs=(f.mapValue&&f.mapValue.fields)||{};Object.keys(fs).forEach(k=>o[k]=dec(fs[k]));return o;}
+  return null;
+}
+function docDec(d){const o={},f=(d&&d.fields)||{};Object.keys(f).forEach(k=>o[k]=dec(f[k]));return o}
+let TOKEN=null;
+async function authToken(){
+  if(TOKEN)return TOKEN;
+  const c=lsGet('tok',null);
+  if(c&&c.exp&&Date.now()<c.exp-120000){TOKEN=c.t;return TOKEN}
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_KEY,
+    {method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+  if(!r.ok)throw new Error('auth');
+  const j=await r.json();TOKEN=j.idToken;
+  lsSet('tok',{t:TOKEN,exp:Date.now()+Number(j.expiresIn||3600)*1000});
+  return TOKEN;
+}
+async function fbFetch(path,opt){
+  const t=await authToken();
+  const url=FB_BASE+'/'+path+(path.indexOf('?')>=0?'&':'?')+'key='+FB_KEY;
+  const o=Object.assign({},opt||{});
+  o.headers=Object.assign({'Authorization':'Bearer '+t},(opt&&opt.headers)||{});
+  return fetch(url,o);
+}
+async function fbGet(path){
+  const r=await fbFetch(path);
+  if(r.status===404)return null;
+  if(!r.ok){const e=new Error('http '+r.status);e.code=r.status;throw e}
+  return docDec(await r.json());
+}
+async function fbPut(path,obj,mask){
+  const fields={};Object.keys(obj).forEach(k=>{if(obj[k]!==undefined)fields[k]=enc(obj[k])});
+  let q='';if(mask&&mask.length)q='?'+mask.map(m=>'updateMask.fieldPaths='+encodeURIComponent(m)).join('&');
+  const r=await fbFetch(path+q,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
+  if(!r.ok){const e=new Error('http '+r.status);e.code=r.status;throw e}
+  return docDec(await r.json());
+}
+async function fbList(path){
+  const r=await fbFetch(path+'?pageSize=300');
+  if(!r.ok){const e=new Error('http '+r.status);e.code=r.status;throw e}
+  const j=await r.json();
+  return (j.documents||[]).map(d=>Object.assign({id:d.name.split('/').pop()},docDec(d)));
+}
+async function fbDelete(path){const r=await fbFetch(path,{method:'DELETE'});return r.ok}
+
+/* ---------- كاش ---------- */
+function cacheKey(){return 'data:'+S.code}
+function saveCache(){lsSet(cacheKey(),{meta:S.meta,entries:S.entries,manual:S.manual,at:Date.now()})}
+function loadCache(){const c=lsGet(cacheKey(),null);if(c){S.meta=c.meta||S.meta;S.entries=c.entries||[];S.manual=c.manual||[]}return !!c}
+function queuePush(it){const q=lsGet('queue',[]);q.push(it);lsSet('queue',q)}
+let netDown=false,permBlocked=false;
+function bannerState(){
+  const b=$('#banner');
+  if(!permBlocked&&!netDown){b.classList.add('hidden');return}
+  b.classList.remove('hidden');
+  $('#bannerTxt').textContent=permBlocked
+    ? 'الحفظ على النت لسه محتاج إذن على حساب جوجل — كل حاجة محفوظة على الموبايل وهتترفع لوحدها أول ما يتفعّل.'
+    : 'مفيش نت دلوقتي — كل حاجة محفوظة على الموبايل وهتترفع لوحدها أول ما النت يرجع.';
+}
+function markErr(e){if(e&&e.code===403){permBlocked=true;netDown=false}else{netDown=true}bannerState()}
+function markOk(){permBlocked=false;netDown=false;bannerState()}
+async function flushQueue(){
+  const q=lsGet('queue',[]);if(!q.length)return true;
+  const left=[];
+  for(const it of q){
+    try{if(it.type==='put')await fbPut(it.path,it.body);else if(it.type==='del')await fbDelete(it.path)}
+    catch(e){left.push(it);markErr(e)}
+  }
+  lsSet('queue',left);if(!left.length)markOk();return left.length===0;
+}
+async function cloudPut(path,body){
+  try{await fbPut(path,body);markOk()}catch(e){queuePush({type:'put',path,body});markErr(e)}
+}
+async function cloudDelete(path){
+  try{await fbDelete(path);markOk()}catch(e){queuePush({type:'del',path});markErr(e)}
+}
+
+/* ---------- ترخيص ---------- */
+function devId(){let d=lsGet('dev',null);if(!d){d='d'+uid();lsSet('dev',d)}return d}
+function devName(){const ua=navigator.userAgent||'';if(/iPhone/i.test(ua))return 'آيفون';if(/iPad/i.test(ua))return 'آيباد';if(/Android/i.test(ua))return 'أندرويد';return 'كمبيوتر'}
+async function activate(raw){
+  const code=normCode(raw);
+  if(code.length<10)throw new Error('الكود مش كامل، اتأكد منه تاني');
+  let lic;
+  try{lic=await fbGet('farm_licences/'+code)}
+  catch(err){
+    if(codeValid(code))return {code,lic:{farmName:'',owner:'',phone:''},offline:true};
+    throw new Error('مش قادرين نتأكد من الكود دلوقتي. جرّب تاني بعد شوية.');
+  }
+  if(!lic)throw new Error('الكود مش موجود، اتأكد منه');
+  if(lic.status&&lic.status!=='active')throw new Error('الكود ده موقوف، كلم صاحب البرنامج');
+  if(lic.expiresAt&&new Date(lic.expiresAt).getTime()<=Date.now())throw new Error('الاشتراك خلص، كلم صاحب البرنامج عشان يجدده');
+  const devs=Array.isArray(lic.devices)?lic.devices:[];
+  if(!devs.find(d=>d&&d.id===S.devId)){
+    if(devs.length>=Number(lic.maxDevices||1))throw new Error('الكود ده شغال على '+devs.length+' جهاز ومش مسموح بجهاز جديد. كلم صاحب البرنامج.');
+    devs.push({id:S.devId,name:devName(),at:new Date().toISOString()});
+    try{await fbPut('farm_licences/'+code,{devices:devs},['devices'])}catch(e){}
+  }
+  lic.devices=devs;
+  return {code,lic};
+}
+async function enterApp(code,lic){
+  S.code=code;S.lic=lic;lsSet('code',code);
+  $('#gate').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  $('#hFarm').textContent=lic.farmName||'مزرعتي';
+  $('#hOwner').textContent=[lic.owner,lic.phone].filter(Boolean).join(' · ')||'حساب دورات التسمين';
+  loadCache();render();
+  await syncFromCloud();
+  loadPrices();
+  hideSplash();
+}
+
+/* ---------- البيانات: دورة ← عنابر ---------- */
+function migrate(meta){
+  if(!meta)return null;
+  if(Array.isArray(meta.cycles))return meta;
+  // الشكل القديم: عنابر فيها دورات — نلفّه في دورة واحدة
+  const old=Array.isArray(meta.houses)?meta.houses:[];
+  if(!old.length)return meta;
+  const cycles=[];
+  old.forEach(h=>{(h.cycles||[]).forEach(c=>{
+    let cy=cycles.find(x=>x.id===c.id);
+    if(!cy){cy={id:c.id,label:c.label||'الدورة',start:c.start||todayISO(),end:c.end||null,closed:!!c.closed,houses:[]};cycles.push(cy)}
+    cy.houses.push({id:h.id,name:h.name,chicks:+c.chicks||0});
+  })});
+  const active=cycles.find(c=>c.id===meta.activeCycleId)||cycles[cycles.length-1];
+  return {farmName:meta.farmName||'',owner:meta.owner||'',phone:meta.phone||'',
+    cycles,activeCycleId:active?active.id:null,updatedAt:new Date().toISOString()};
+}
+function defaultMeta(lic){
+  const cy={id:uid(),label:'الدورة 1',start:todayISO(),end:null,closed:false,houses:[{id:uid(),name:'عنبر 1',chicks:0}]};
+  return {farmName:lic.farmName||'',owner:lic.owner||'',phone:lic.phone||'',cycles:[cy],activeCycleId:cy.id,updatedAt:new Date().toISOString()};
+}
+async function syncFromCloud(){
+  try{
+    let meta=await fbGet('farm_meta/'+S.code);
+    if(!meta||(!meta.cycles&&!meta.houses)){meta=defaultMeta(S.lic);await fbPut('farm_meta/'+S.code,meta)}
+    meta=migrate(meta);
+    S.meta=meta;
+    const items=await fbList('farm_entries/'+S.code+'/items');
+    S.entries=items.map(e=>({id:e.id,kind:e.kind,cat:e.cat,date:e.date,amount:num(e.amount),qty:num(e.qty),
+      price:num(e.price),note:e.note||'',houseId:e.houseId,cycleId:e.cycleId,ts:e.ts||0}));
+    try{const pd=await fbList('farm_prices/'+S.code+'/days');
+      S.manual=pd.map(p=>({date:p.id,chick:num(p.chick),broiler:num(p.broiler),egg:num(p.egg)})).sort((a,b)=>b.date.localeCompare(a.date));
+    }catch(e){}
+    markOk();saveCache();render();
+  }catch(e){
+    markErr(e);
+    if(!S.meta)S.meta=defaultMeta(S.lic);
+    render();
+  }
+}
+function activeCycle(){
+  if(!S.meta||!Array.isArray(S.meta.cycles)||!S.meta.cycles.length)return null;
+  return S.meta.cycles.find(c=>c.id===S.meta.activeCycleId)||S.meta.cycles[S.meta.cycles.length-1];
+}
+function cycleEntries(cy){return cy?S.entries.filter(e=>e.cycleId===cy.id):[]}
+function calcList(es,chicks){
+  const sumAmt=(kind,cat)=>es.filter(e=>e.kind===kind&&(!cat||e.cat===cat)).reduce((a,e)=>a+(+e.amount||0),0);
+  const sumQty=cat=>es.filter(e=>e.cat===cat).reduce((a,e)=>a+(+e.qty||0),0);
+  const expense=sumAmt('expense'),income=sumAmt('income');
+  const ch=(+chicks||0)||sumQty('chicks');
+  const dead=sumQty('dead'),soldKg=sumQty('sale'),feedKg=sumQty('feed'),saleIncome=sumAmt('income','sale');
+  return {expense,income,profit:income-expense,chicks:ch,dead,soldKg,feedKg,
+    mortality:ch>0?(dead/ch*100):null,
+    costPerKg:soldKg>0?(expense/soldKg):null,
+    feedPerKg:soldKg>0?(feedKg/soldKg):null,
+    avgPrice:soldKg>0?(saleIncome/soldKg):null};
+}
+function cycleCalc(cy){
+  if(!cy)return calcList([],0);
+  const es=cycleEntries(cy);
+  const chicks=(cy.houses||[]).reduce((a,h)=>a+(+h.chicks||0),0);
+  return calcList(es,chicks);
+}
+function houseCalc(cy,h){return calcList(S.entries.filter(e=>e.cycleId===cy.id&&e.houseId===h.id),h.chicks)}
+/* ---------- رسم ---------- */
+function render(){
+  const cy=activeCycle();
+  renderCycleChips(cy);
+  renderHero(cy);
+  renderHouses(cy);
+  renderLog(cy);
+  renderCycles();
+  renderManualPrices();
+}
+function renderCycleChips(cy){
+  const cs=(S.meta&&S.meta.cycles)||[];
+  $('#cycleChips').innerHTML=cs.map(c=>`<button class="chip ${cy&&c.id===cy.id?'on':''}" data-cy="${esc(c.id)}">${esc(c.label||'دورة')}</button>`).join('');
+  $$('#cycleChips [data-cy]').forEach(b=>b.onclick=()=>{S.meta.activeCycleId=b.dataset.cy;S.houseFilter='all';persistMeta();render()});
+}
+function renderHero(cy){
+  const k=cycleCalc(cy),loss=k.profit<0;
+  $('#hero').classList.toggle('loss',loss);
+  $('#heroLbl').textContent=(loss?'خسارة':'ربح')+' '+(cy?esc(cy.label||'الدورة'):'الدورة');
+  $('#heroVal').innerHTML=money(Math.abs(k.profit))+' <small>ج.م</small>';
+  const p=$('#heroPill');
+  p.className='pill '+(loss?'bad':((k.income||k.expense)?'ok':'neu'));
+  p.textContent=loss?'خاسر':((k.income||k.expense)?'رابح':'لسه مفيش حركات');
+  $('#heroOut').textContent=money(k.expense)+' ج';
+  $('#heroIn').textContent=money(k.income)+' ج';
+  const st=(lbl,val,hint,ico)=>`<div class="stat"><div class="k">${ico||''}${lbl}</div><div class="v">${val}</div><div class="h">${hint}</div></div>`;
+  $('#stats').innerHTML=[
+    st('تكلفة الكيلو',k.costPerKg===null?'—':money(k.costPerKg)+'<small>ج</small>',k.costPerKg===null?'لسه مفيش بيع مسجل':'على الكيلو المبيع',I.money),
+    st('نسبة النفوق',k.mortality===null?'—':k.mortality.toFixed(1)+'<small>%</small>',k.mortality===null?'سجل عدد الكتاكيت':'من عدد الكتاكيت',I.dead),
+    st('علف لكل كيلو',k.feedPerKg===null?'—':k.feedPerKg.toFixed(2)+'<small>كجم</small>',k.feedPerKg===null?'لسه مفيش بيع مسجل':'كفاءة التحويل',I.feed),
+    st('متوسط سعر البيع',k.avgPrice===null?'—':money(k.avgPrice)+'<small>ج</small>',k.avgPrice===null?'لسه مفيش بيع':'للكيلو',I.sale)
+  ].join('');
+}
+function renderHouses(cy){
+  const hs=(cy&&cy.houses)||[];
+  if(!hs.length){$('#housesCard').innerHTML='<div class="empty">'+I.house+'مفيش عنابر في الدورة دي.<br>اضغط «إضافة عنبر» وابدأ.</div>';}
+  else{
+    $('#housesCard').innerHTML=hs.map(h=>{
+      const k=houseCalc(cy,h);
+      return `<div class="house" data-h="${esc(h.id)}" style="cursor:pointer">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0">
+          <span style="width:30px;height:30px;border-radius:9px;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue-d)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+          <div style="min-width:0"><div class="hn">${esc(h.name)}</div>
+          <div class="hm">${h.chicks?money(h.chicks)+' كتكوت':(k.chicks?money(k.chicks)+' كتكوت':'من غير عدد كتاكيت')} · صرفت ${money(k.expense)} · طلعت ${money(k.income)}</div></div>
+        </div>
+        <div class="hv" style="color:${k.profit<0?'var(--red-ink)':(k.profit>0?'var(--green-ink)':'var(--muted)')}">${money(k.profit)} ج</div>
+      </div>`;
+    }).join('');
+    $$('#housesCard [data-h]').forEach(el=>el.onclick=()=>{S.houseFilter=el.dataset.h;switchView('log')});
+  }
+  const f=(ico,l,v)=>`<div class="row" style="padding:10px 0"><div class="ic" style="background:#F1F5F9;color:var(--muted)">${ico}</div>
+    <div class="t"><div class="n" style="font-weight:600">${l}</div></div><b style="font-size:14px;font-variant-numeric:tabular-nums">${v}</b></div>`;
+  const k=cycleCalc(cy);
+  $('#facts').innerHTML=[
+    f(I.chick,'عدد الكتاكيت',k.chicks?money(k.chicks):'—'),
+    f(I.dead,'النافق',money(k.dead)),
+    f(I.sale,'الكيلو المبيع',k.soldKg?money(k.soldKg)+' كجم':'—'),
+    f(I.feed,'العلف المستهلك',k.feedKg?money(k.feedKg)+' كجم':'—'),
+    f(I.house,'عدد العنابر',String(((cy&&cy.houses)||[]).length))
+  ].join('');
+}
+function renderLog(cy){
+  const hs=(cy&&cy.houses)||[];
+  $('#houseChips').innerHTML='<button class="chip '+(S.houseFilter==='all'?'on':'')+'" data-h="all">كل العنابر</button>'+
+    hs.map(h=>`<button class="chip ${S.houseFilter===h.id?'on':''}" data-h="${esc(h.id)}">${esc(h.name)}</button>`).join('');
+  $$('#houseChips [data-h]').forEach(b=>b.onclick=()=>{S.houseFilter=b.dataset.h;renderLog(cy)});
+  let es=cycleEntries(cy);
+  if(S.houseFilter!=='all')es=es.filter(e=>e.houseId===S.houseFilter);
+  es=es.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
+  if(!es.length){$('#logCard').innerHTML='<div class="empty">'+I.other+'لسه مفيش حركات هنا.<br>سجل صرف أو بيع من الأزرار فوق.</div>';return}
+  $('#logCard').innerHTML=es.map(e=>{
+    const cat=CATMAP[e.cat]||{n:e.cat||'حركة',ico:I.other};
+    const inOut=e.kind==='income';
+    const h=hs.find(x=>x.id===e.houseId);
+    const unit=e.cat==='sale'||e.cat==='feed'?'كجم':(e.cat==='chicks'?'كتكوت':(e.cat==='dead'?'نافق':''));
+    const qtyTxt=e.qty?` · ${money(e.qty)} ${unit}`:'';
+    return `<div class="row ${inOut?'in':''}">
+      <div class="ic">${cat.ico}</div>
+      <div class="t"><div class="n">${esc(cat.n)}${e.note?' — '+esc(e.note):''}</div>
+      <div class="d">${fmtDate(e.date)}${h?' · '+esc(h.name):''}${qtyTxt}${e.price?' · '+money(e.price)+' ج':''}</div></div>
+      <div class="amt ${inOut?'in':''}">${inOut?'+':'−'}${money(e.amount)}</div>
+      <button class="del" data-del="${esc(e.id)}" aria-label="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg></button>
+    </div>`;
+  }).join('');
+  $('#logCard').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delEntry(b.dataset.del));
+}
+function renderCycles(){
+  const cs=((S.meta&&S.meta.cycles)||[]).slice().reverse();
+  if(!cs.length){$('#cyclesList').innerHTML='<div class="card empty">لسه مفيش دورات.<br>اضغط «إضافة دورة» وابدأ.</div>';return}
+  $('#cyclesList').innerHTML=cs.map(c=>{
+    const k=cycleCalc(c),on=c.id===S.meta.activeCycleId;
+    const hs=c.houses||[];
+    return `<div class="cyc ${on?'on':''}">
+      <div class="top">
+        <div style="min-width:0">
+          <div class="nm">${esc(c.label||'دورة')}</div>
+          <div class="mt">بدأت ${fmtDate(c.start)} · ${hs.length} عنبر · ${money(k.chicks)} كتكوت</div>
+        </div>
+        <div style="text-align:left">
+          <div class="big" style="color:${k.profit<0?'var(--red-ink)':'var(--green-ink)'}">${money(k.profit)} ج</div>
+          ${on?'<span class="pill blue" style="margin-top:6px">الدورة الحالية</span>':`<button class="btn sm ghost" data-open="${esc(c.id)}" style="margin-top:6px">اعرضها</button>`}
+        </div>
+      </div>
+      <div class="houses">
+        ${hs.map(h=>{const hk=houseCalc(c,h);return `<div class="house">
+          <div><div class="hn">${esc(h.name)}</div><div class="hm">${h.chicks?money(h.chicks)+' كتكوت':'—'} · صرفت ${money(hk.expense)}</div></div>
+          <div class="hv" style="color:${hk.profit<0?'var(--red-ink)':'var(--green-ink)'}">${money(hk.profit)} ج</div></div>`}).join('')}
+        <button class="btn sm soft" data-addhouse="${esc(c.id)}" style="margin-top:9px">إضافة عنبر</button>
+      </div>
+    </div>`;
+  }).join('');
+  $$('#cyclesList [data-open]').forEach(b=>b.onclick=()=>{S.meta.activeCycleId=b.dataset.open;S.houseFilter='all';persistMeta();render();switchView('summary')});
+  $$('#cyclesList [data-addhouse]').forEach(b=>b.onclick=()=>openHouseSheet(b.dataset.addhouse));
+}
+function renderManualPrices(){
+  const list=(S.manual||[]).slice(0,12);
+  $('#priceHistory').innerHTML=list.length?list.map(p=>`<div class="row" style="padding:10px 0">
+    <div class="ic" style="background:#F1F5F9;color:var(--muted)">${I.money}</div>
+    <div class="t"><div class="n">${fmtDate(p.date)}</div>
+    <div class="d">${p.chick?'كتكوت '+money(p.chick)+' · ':''}${p.broiler?'فراخ '+money(p.broiler)+' · ':''}${p.egg?'بيض '+money(p.egg):''}</div></div>
+  </div>`).join(''):'<div class="empty">لسه مسجلتش أسعار بنفسك</div>';
+}
+function persistMeta(){if(!S.meta)return;S.meta.updatedAt=new Date().toISOString();saveCache();cloudPut('farm_meta/'+S.code,S.meta)}
+async function saveEntry(e){S.entries.push(e);saveCache();await cloudPut('farm_entries/'+S.code+'/items/'+e.id,e);render()}
+async function delEntry(id){
+  if(!confirm('تحذف الحركة دي؟'))return;
+  S.entries=S.entries.filter(e=>e.id!==id);saveCache();render();
+  await cloudDelete('farm_entries/'+S.code+'/items/'+id);
+}
+
+/* ---------- بورصة الدواجن المصرية ---------- */
+function pickNewer(a,b){if(!a)return b;if(!b)return a;return (a.date||'')>=(b.date||'')?a:b}
+function pxStore(){return lsGet('px',{})}
+async function loadPrices(){
+  let seed=null,api=null;
+  try{const r=await fetch(PRICES_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok)seed=await r.json()}catch(e){}
+  try{const r=await fetch(MARKET_API,{cache:'no-store'});if(r.ok)api=await r.json()}catch(e){}
+  const out={};
+  if(seed&&Array.isArray(seed.items))seed.items.forEach(it=>{out[it.key]=Object.assign({},it,{src:'بورصة الدواجن'})});
+  if(api){
+    const day=s=>s?String(s).slice(0,10):'';
+    const p=(api.poultry||[]).find(x=>/تسمين بيضاء/.test(x.name||''));
+    if(p)out.broiler=pickNewer(out.broiler,{key:'broiler',name:'فراخ بيضاء — سعر المزرعة',unit:'كيلو',
+      low:num(p.execution_price)||num(p.announced_price),high:num(p.announced_price)||num(p.execution_price),
+      date:day(p.last_updated),src:'بورصة الدواجن'});
+    const s=(api.poultry||[]).find(x=>/ساسو/.test(x.name||''));
+    if(s)out.sasso=pickNewer(out.sasso,{key:'sasso',name:'فراخ ساسو',unit:'كيلو',
+      low:num(s.execution_price)||num(s.announced_price),high:num(s.announced_price)||num(s.execution_price),
+      date:day(s.last_updated),src:'بورصة الدواجن'});
+    const ck=(api.chicks||[]).find(x=>/ابيض شركات/.test(x.name||''));
+    if(ck)out.chick=pickNewer(out.chick,{key:'chick',name:'كتكوت أبيض (شركات)',unit:'كتكوت',
+      low:num(ck.price_from),high:num(ck.price_to),date:day(ck.last_updated),src:'بورصة الدواجن'});
+    const eg=(api.eggs||[]).find(x=>/بلدي/.test(x.name||''));
+    if(eg)out.egg=pickNewer(out.egg,{key:'egg',name:'بيض بلدي (كرتونة 30)',unit:'كرتونة',
+      low:num(eg.execution_price)||num(eg.announced_price),high:num(eg.announced_price)||num(eg.execution_price),
+      date:day(eg.last_updated),src:'بورصة الدواجن'});
+  }
+  const m=(S.manual||[])[0];
+  if(m){
+    if(m.chick)out.chick=pickNewer(out.chick,{key:'chick',name:'كتكوت أبيض',unit:'كتكوت',low:m.chick,high:m.chick,date:m.date,src:'تسجيلك'});
+    if(m.broiler)out.broiler=pickNewer(out.broiler,{key:'broiler',name:'فراخ بيضاء — سعر المزرعة',unit:'كيلو',low:m.broiler,high:m.broiler,date:m.date,src:'تسجيلك'});
+    if(m.egg)out.egg=pickNewer(out.egg,{key:'egg',name:'بيض بلدي (كرتونة 30)',unit:'كرتونة',low:m.egg,high:m.egg,date:m.date,src:'تسجيلك'});
+  }
+  S.prices=['chick','broiler','sasso','egg'].map(k=>out[k]).filter(Boolean);
+  renderPrices();
+}
+function renderPrices(){
+  const today=todayISO();
+  if(!S.prices.length){
+    $('#pricesSrc').textContent='مش عارفين نجيب أسعار البورصة دلوقتي — سجل سعر النهاردة تحت.';
+    $('#pricesDate').textContent='—';$('#priceList').innerHTML='';return;
+  }
+  const newest=S.prices.map(p=>p.date).sort().pop();
+  $('#pricesSrc').textContent='أسعار من السوق المصري — المصدر: dwajn.net';
+  $('#pricesDate').textContent='آخر تحديث '+fmtDate(newest);
+  const prev=pxStore(),next={};
+  $('#priceList').innerHTML=S.prices.map(p=>{
+    const mid=(p.low+p.high)/2;
+    const old=prev[p.key];
+    let move='';
+    if(old&&typeof old.v==='number'){
+      const d=Math.round((mid-old.v)*100)/100;
+      if(d>0)move=`<span class="pill ok">▲ +${money(d)}</span>`;
+      else if(d<0)move=`<span class="pill bad">▼ ${money(d)}</span>`;
+      else move='<span class="pill neu">ثابت</span>';
+    }
+    next[p.key]={v:mid,d:p.date};
+    const stale=p.date&&p.date!==today;
+    const val=(p.low===p.high||!p.high)?money(p.low):money(p.low)+' – '+money(p.high);
+    return `<div class="price">
+      <div><div class="nm">${esc(p.name)}</div>
+        <div class="mt"><span class="pill ${stale?'warn':'ok'}">${stale?'آخر تحديث '+fmtDate(p.date):'النهاردة '+fmtDate(p.date)}</span>${move}</div></div>
+      <div class="vl"><b>${val}</b><span>ج / ${esc(p.unit||'')}</span></div>
+    </div>`;
+  }).join('');
+  lsSet('px',next);
+}
+async function saveManualPrice(){
+  const date=$('#pDate').value||todayISO();
+  const chick=num($('#pChick').value),broiler=num($('#pBroiler').value),egg=num($('#pEgg').value);
+  if(!chick&&!broiler&&!egg){toast('اكتب سعر واحد على الأقل');return}
+  const body={date,chick,broiler,egg,ts:Date.now()};
+  S.manual=S.manual.filter(p=>p.date!==date);
+  S.manual.unshift({date,chick,broiler,egg});
+  S.manual.sort((a,b)=>b.date.localeCompare(a.date));
+  saveCache();renderManualPrices();
+  await cloudPut('farm_prices/'+S.code+'/days/'+date,body);
+  $('#pChick').value='';$('#pBroiler').value='';$('#pEgg').value='';
+  toast('اتحفظ سعر '+fmtDate(date));
+  loadPrices();
+}
+
+/* ---------- إضافة حركة ---------- */
+let formKind='expense',formCat='chicks',formHouse=null;
+function renderCats(){
+  $('#cats').innerHTML=CATS[formKind].map(c=>
+    `<button class="cat ${c.k===formCat?'on':''} ${formKind==='income'?'in':''}" data-cat="${c.k}">${c.ico}<span>${c.n}</span></button>`).join('');
+  $$('#cats [data-cat]').forEach(b=>b.onclick=()=>{formCat=b.dataset.cat;renderCats()});
+  applyCatFields();
+}
+function renderHousePick(){
+  const cy=activeCycle(),hs=(cy&&cy.houses)||[];
+  if(!formHouse||!hs.find(h=>h.id===formHouse))formHouse=hs.length?hs[0].id:null;
+  $('#housePick').innerHTML=hs.map(h=>`<button class="chip ${h.id===formHouse?'on':''}" data-hp="${esc(h.id)}">${esc(h.name)}</button>`).join('')
+    ||'<span style="font-size:12.5px;color:var(--muted)">مفيش عنابر — أضف عنبر الأول</span>';
+  $$('#housePick [data-hp]').forEach(b=>b.onclick=()=>{formHouse=b.dataset.hp;renderHousePick()});
+}
+function applyCatFields(){
+  const c=CATMAP[formCat]||{},hasQty=!!c.qty;
+  $('#qtyRow').classList.toggle('hidden',!hasQty);
+  if(hasQty){
+    $('#lblQty').textContent=c.qty;
+    $('#lblPrice').textContent=c.price||'السعر';
+    $('#priceWrap').classList.toggle('hidden',!c.price);
+  }
+  autoAmount();
+}
+function autoAmount(){
+  const c=CATMAP[formCat]||{};
+  if(!c.qty||!c.price)return;
+  const q=num($('#fQty').value),p=num($('#fPrice').value);
+  if(q&&p)$('#fAmount').value=Math.round(q*p*100)/100;
+}
+function openSheet(kind){
+  const cy=activeCycle();
+  if(!cy){toast('اعمل دورة الأول');switchView('cycles');return}
+  if(!(cy.houses||[]).length){toast('أضف عنبر للدورة الأول');openHouseSheet(cy.id);return}
+  formKind=kind||'expense';
+  formCat=CATS[formKind][0].k;
+  $$('#kindSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===formKind));
+  $('#fDate').value=todayISO();$('#fQty').value='';$('#fPrice').value='';$('#fAmount').value='';$('#fNote').value='';
+  formHouse=null;renderHousePick();renderCats();
+  $('#sheet').classList.remove('hidden');
+}
+function closeSheet(){$('#sheet').classList.add('hidden')}
+async function saveEntryFromForm(){
+  const cy=activeCycle();
+  if(!formHouse){toast('اختار العنبر');return}
+  const cat=CATMAP[formCat]||{};
+  const qty=cat.qty?num($('#fQty').value):0;
+  const price=cat.price?num($('#fPrice').value):0;
+  let amount=num($('#fAmount').value);
+  if(cat.qty&&cat.price&&qty&&price)amount=Math.round(qty*price*100)/100;
+  if(!amount&&!qty){toast('اكتب المبلغ أو الكمية');return}
+  const e={id:uid(),kind:formKind,cat:formCat,date:$('#fDate').value||todayISO(),
+    amount,qty,price,note:$('#fNote').value.trim(),houseId:formHouse,cycleId:cy.id,ts:Date.now()};
+  closeSheet();await saveEntry(e);toast('اتحفظت الحركة');
+}
+function openCycleSheet(){
+  const n=((S.meta&&S.meta.cycles)||[]).length;
+  $('#cLabel').value='الدورة '+(n+1);
+  $('#cStart').value=todayISO();
+  $('#cHouse').value='عنبر 1';
+  $('#cChicks').value='';
+  $('#cycleSheet').classList.remove('hidden');
+}
+function saveCycle(){
+  const label=$('#cLabel').value.trim()||('الدورة '+(((S.meta&&S.meta.cycles)||[]).length+1));
+  const cy={id:uid(),label,start:$('#cStart').value||todayISO(),end:null,closed:false,
+    houses:[{id:uid(),name:$('#cHouse').value.trim()||'عنبر 1',chicks:num($('#cChicks').value)}]};
+  if(!S.meta.cycles)S.meta.cycles=[];
+  S.meta.cycles.push(cy);S.meta.activeCycleId=cy.id;S.houseFilter='all';
+  persistMeta();render();
+  $('#cycleSheet').classList.add('hidden');
+  switchView('summary');
+  toast('اتضافت '+label);
+}
+let houseForCycle=null;
+function openHouseSheet(cycleId){
+  const cy=cycleId?(S.meta.cycles||[]).find(c=>c.id===cycleId):activeCycle();
+  if(!cy){toast('اعمل دورة الأول');return}
+  houseForCycle=cy.id;
+  $('#houseTitle').textContent='إضافة عنبر — '+esc(cy.label||'الدورة');
+  $('#hName').value='عنبر '+(((cy.houses||[]).length)+1);
+  $('#hChicks').value='';
+  $('#houseSheet').classList.remove('hidden');
+}
+function saveHouse(){
+  const cy=(S.meta.cycles||[]).find(c=>c.id===houseForCycle);
+  if(!cy)return;
+  if(!cy.houses)cy.houses=[];
+  cy.houses.push({id:uid(),name:$('#hName').value.trim()||('عنبر '+(cy.houses.length+1)),chicks:num($('#hChicks').value)});
+  S.meta.activeCycleId=cy.id;
+  persistMeta();render();
+  $('#houseSheet').classList.add('hidden');
+  toast('اتضاف العنبر');
+}
+
+/* ---------- تنقل ---------- */
+function switchView(v){
+  ['summary','log','prices','cycles'].forEach(x=>{const el=$('#view-'+x);if(el)el.classList.toggle('hidden',x!==v)});
+  $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='prices')loadPrices();
+  if(v==='log')renderLog(activeCycle());
+}
+function hideSplash(){const s=$('#splash');if(!s)return;s.classList.add('out');setTimeout(()=>s.remove(),400)}
+
+/* ---------- تشغيل ---------- */
+async function boot(){
+  S.devId=devId();
+  $('#pDate').value=todayISO();
+  const saved=lsGet('code',null);
+  if(saved){
+    try{
+      const lic=await fbGet('farm_licences/'+saved);
+      if(lic&&(!lic.status||lic.status==='active')){await enterApp(saved,lic);return}
+      lsSet('code',null);
+    }catch(e){
+      const c=lsGet('data:'+saved,null);
+      if(c&&c.meta){
+        S.code=saved;S.lic={farmName:c.meta.farmName||'مزرعتي',owner:'',phone:''};
+        $('#gate').classList.add('hidden');$('#app').classList.remove('hidden');
+        $('#hFarm').textContent=S.lic.farmName;loadCache();S.meta=migrate(S.meta);render();markErr(e);loadPrices();hideSplash();return;
+      }
+    }
+  }
+  hideSplash();
+  $('#go').onclick=async()=>{
+    $('#gateErr').textContent='';$('#go').textContent='بنفتح...';
+    try{const r=await activate($('#code').value);await enterApp(r.code,r.lic)}
+    catch(e){$('#gateErr').textContent=(e&&e.message)||'حصلت مشكلة، جرب تاني'}
+    finally{$('#go').textContent='دخول'}
+  };
+  $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+}
+
+$('#btnOut').onclick=()=>{if(confirm('تخرج من الحساب؟')){lsSet('code',null);location.reload()}};
+$('#btnAddExpense').onclick=()=>openSheet('expense');
+$('#btnAddIncome').onclick=()=>openSheet('income');
+$('#btnAddExpense2').onclick=()=>openSheet('expense');
+$('#btnAddIncome2').onclick=()=>openSheet('income');
+$('#btnAddHouseTop').onclick=()=>openHouseSheet(activeCycle()?activeCycle().id:null);
+$('#btnNewCycle').onclick=openCycleSheet;
+$('#btnSaveCycle').onclick=saveCycle;
+$('#btnSaveHouse').onclick=saveHouse;
+$('#sheetClose').onclick=closeSheet;
+$('#cycleClose').onclick=()=>$('#cycleSheet').classList.add('hidden');
+$('#houseClose').onclick=()=>$('#houseSheet').classList.add('hidden');
+$('#btnSaveEntry').onclick=saveEntryFromForm;
+$('#btnSavePrice').onclick=saveManualPrice;
+$('#btnRefreshPrices').onclick=loadPrices;
+$$('#kindSeg button').forEach(b=>b.onclick=()=>{
+  formKind=b.dataset.k;formCat=CATS[formKind][0].k;
+  $$('#kindSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  renderCats();
+});
+$$('nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.v));
+$('#fQty').addEventListener('input',autoAmount);
+$('#fPrice').addEventListener('input',autoAmount);
+window.addEventListener('online',()=>{flushQueue();if(S.code)syncFromCloud()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.code)flushQueue()});
+setInterval(()=>{if(S.code)flushQueue()},30000);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+boot();
+</script>
+</body>
+</html>
