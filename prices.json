@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-27",
+  "source": "dwajnplus.com",
+  "note": "أسعار مرصودة من صفحة بورصة الدواجن اليومية. السعر بيتحدث من مصدر السوق تلقائياً في التطبيق لما يكون أحدث من الرقم ده.",
+  "items": [
+    { "key": "chick", "name": "كتكوت أبيض (شركات)", "unit": "كتكوت", "low": 15, "high": 20, "date": "2026-12-27", "source": "dwajnplus.com" },
+    { "key": "broiler", "name": "فراخ بيضاء (سعر المزرعة)", "unit": "كيلو", "low": 62, "high": 63.5, "date": "2026-12-27", "source": "dwajnplus.com" },
+    { "key": "egg", "name": "بيض بلدي (كرتونة 30)", "unit": "كرتونة", "low": 126, "high": 129, "date": "2026-12-27", "source": "dwajnplus.com" }
+  ]
+}
