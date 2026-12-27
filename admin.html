@@ -241,7 +241,13 @@ async function reload(){
     LICS=await fbList('farm_licences');
     LICS.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
     renderList();
-  }catch(e){toast('مش قادرين نجيب الأكواد دلوقتي')}
+  }catch(e){
+    const on=(typeof navigator!=='undefined')?navigator.onLine:true;
+    $('#list').innerHTML='<div class="card empty">'+(on
+      ? 'مش قادرين نجيب الأكواد — الحفظ على النت محتاج إذن على حساب جوجل.'
+      : 'مفيش نت دلوقتي — جرّب تاني لما النت يرجع.')+'</div>';
+    toast(on?'محتاج إذن على حساب جوجل':'مفيش نت دلوقتي');
+  }
 }
 async function createLic(){
   const farm=$('#fFarm').value.trim(),owner=$('#fOwner').value.trim(),phone=$('#fPhone').value.trim();
@@ -259,7 +265,13 @@ async function createLic(){
       <div class="code" style="font-size:17px">${code}</div></div>`;
     $('#fFarm').value='';$('#fOwner').value='';$('#fPhone').value='';$('#fHouses').value='';
     toast('اتعمل الكود');reload();
-  }catch(e){toast('مش قادرين نعمل الكود — جرّب تاني')}
+  }catch(e){
+    const on=(typeof navigator!=='undefined')?navigator.onLine:true;
+    $('#newCode').innerHTML='<div class="card empty" style="margin-top:12px">'+(on
+      ? 'مش قادرين نعمل الكود — الحفظ على النت محتاج إذن على حساب جوجل.'
+      : 'مفيش نت دلوقتي — جرّب تاني لما النت يرجع.')+'</div>';
+    toast(on?'محتاج إذن على حساب جوجل':'مفيش نت دلوقتي');
+  }
 }
 async function extend(arg){
   const p=arg.split('|'),code=p[0],days=p[1];
